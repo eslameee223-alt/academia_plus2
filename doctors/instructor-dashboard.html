@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المدرب | Academy Plus</title>
+  <link rel="stylesheet" href="instructor.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Academy Plus</h2>
+      <ul>
+        <li data-section="overview" class="active">نظرة عامة</li>
+        <li data-section="addCourse">إضافة كورس</li>
+        <li data-section="schedule">الجدول</li>
+        <li data-section="messages">الرسائل</li>
+        <li data-section="certificates">الشهادات</li>
+        <li data-section="settings">الإعدادات</li>
+        <li id="logout">تسجيل الخروج</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <!-- 👇 قسم النظرة العامة -->
+      <section id="overview" class="section active">
+        <h1>مرحبًا <span id="instructorName"></span> 👋</h1>
+        <p>هنا يمكنك متابعة إحصائياتك والكورسات التي أضفتها.</p>
+        <div class="stats">
+          <div class="card">📘 الكورسات المنشأة: <span id="courseCount">0</span></div>
+          <div class="card">👨‍🎓 عدد الطلاب: <span>120</span></div>
+          <div class="card">⭐ متوسط التقييمات: <span>4.8</span></div>
+        </div>
+
+        <h2 class="sub-title">📚 كورساتك</h2>
+        <div id="courseList" class="course-list">
+          <p>لم تقم بإضافة أي كورسات بعد.</p>
+        </div>
+      </section>
+
+      <!-- 👇 إضافة كورس -->
+      <section id="addCourse" class="section">
+        <h2>إضافة كورس جديد</h2>
+        <form id="courseForm">
+          <input type="text" id="courseTitle" placeholder="اسم الكورس" required>
+          <textarea id="courseDesc" placeholder="وصف الكورس" required></textarea>
+          <input type="text" id="courseDuration" placeholder="مدة الكورس (مثلاً: 4 أسابيع)" required>
+          <input type="text" id="coursePrice" placeholder="السعر (اختياري)">
+          <button type="submit">نشر الكورس</button>
+        </form>
+      </section>
+
+      <!-- 👇 الجدول -->
+      <section id="schedule" class="section">
+        <h2>جدول الكورسات</h2>
+        <form id="scheduleForm">
+          <input type="text" placeholder="اسم الكورس" required>
+          <input type="date" required>
+          <input type="time" required>
+          <input type="text" placeholder="رابط الجلسة (Zoom / Meet)">
+          <button type="submit">حفظ الجدول</button>
+        </form>
+      </section>
+
+      <!-- 👇 الرسائل -->
+      <section id="messages" class="section">
+        <h2>رسائل الطلاب</h2>
+        <div class="message-box">
+          <p><strong>طالب 1:</strong> متى يبدأ الكورس القادم؟</p>
+          <p><strong>طالب 2:</strong> هل يمكنني الحصول على ملاحظات إضافية؟</p>
+        </div>
+      </section>
+
+      <!-- 👇 الشهادات -->
+      <section id="certificates" class="section">
+        <h2>الشهادات الممنوحة</h2>
+        <p>هنا تظهر قائمة بالشهادات التي منحتها للطلاب.</p>
+      </section>
+
+      <!-- 👇 الإعدادات -->
+      <section id="settings" class="section">
+        <h2>الإعدادات الشخصية</h2>
+        <form id="settingsForm">
+          <input type="text" placeholder="الاسم" required>
+          <input type="email" placeholder="البريد الإلكتروني" required>
+          <input type="password" placeholder="كلمة المرور الجديدة">
+          <button type="submit">حفظ التعديلات</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="instructor.js"></script>
+</body>
+</html>

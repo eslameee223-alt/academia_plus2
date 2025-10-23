@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تفاصيل الكورس</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#0d1117;">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">CodeWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu2">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu2">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card mb-4">
+          <img id="courseImg" src="" class="card-img-top" alt="Course Image">
+          <div class="card-body">
+            <h2 id="courseTitle">عنوان الكورس</h2>
+            <p id="courseDesc" class="lead">وصف الكورس</p>
+
+            <hr>
+            <h5>محتوى الكورس</h5>
+            <ul class="list-group list-group-flush mb-3" id="courseContents">
+              <!-- سيتم تعبئته بواسطة JS -->
+            </ul>
+
+            <a href="#" class="btn btn-primary btn-lg" id="startCourseBtn">ابدأ الكورس الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card p-3 shadow-sm">
+          <h6>معلومات سريعة</h6>
+          <p class="small mb-1"><strong>المستوى:</strong> <span id="courseLevel">متوسط</span></p>
+          <p class="small mb-1"><strong>المدة:</strong> <span id="courseDuration">10 ساعات</span></p>
+          <p class="small mb-1"><strong>السعر:</strong> <span id="coursePrice">مجاني / مدفوع</span></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center" style="background:#fafafa;">
+    <div class="container">
+      <small class="text-muted">© 2025 CodeWorld</small>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // عند فتح الصفحة نحمل بيانات الكورس من localStorage (محجوز من index)
+    $(function(){
+      const title = localStorage.getItem('cw_course_title') || 'كورس تجريبي';
+      const desc = localStorage.getItem('cw_course_desc') || 'وصف الكورس غير متوفر.';
+      const img = localStorage.getItem('cw_course_img') || 'https://source.unsplash.com/900x600/?code';
+      const level = localStorage.getItem('cw_course_level') || 'مبتدئ';
+      const duration = localStorage.getItem('cw_course_duration') || 'غير محدد';
+      const price = localStorage.getItem('cw_course_price') || 'مجاني';
+
+      $('#courseTitle').text(title);
+      $('#courseDesc').text(desc);
+      $('#courseImg').attr('src', img);
+      $('#courseLevel').text(level);
+      $('#courseDuration').text(duration);
+      $('#coursePrice').text(price);
+
+    
+      const contents = [
+        'مقدمة عن الكورس',
+        'الدرس 1: أساسيات',
+        'الدرس 2: بناء مشروع صغير',
+        'الدرس 3: رفع المشروع وملف عملي'
+      ];
+      $('#courseContents').empty();
+      contents.forEach((c, idx) => {
+        $('#courseContents').append(<li class="list-group-item">${idx+1}. ${c}</li>);
+      });
+
+      $('#startCourseBtn').on('click', function(e){
+        e.preventDefault();
+        alert('تم بدء الكورس — هذه تجربة محلية. في المشروع الحقيقي سيأخذك إلى الدروس.');
+      });
+    });
+  </script>
+</body>
+</html>

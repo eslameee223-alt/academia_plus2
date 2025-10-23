@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكورسات المدفوعة | Academia Plus</title>
+  <link rel="stylesheet" href="pay-course.css">
+  <script defer src="pay-course.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <h1><span>Academia</span> Plus</h1>
+    <nav>
+      <a href="#">الرئيسية</a>
+      <a href="#">كورسات مجانية</a>
+      <a class="active" href="pay-courses.html">كورسات مدفوعة</a>
+      <a href="#">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>استثمر في مستقبلك مع كورساتنا المدفوعة</h2>
+    <p>تعلم من أفضل المدربين واحصل على شهادات معتمدة</p>
+  </section>
+
+  <section class="courses-container">
+    <div class="course-card">
+      <img src="img/html-pro.png" alt="HTML Pro">
+      <h3>HTML Pro</h3>
+      <p>تعلم كل ما تحتاجه عن HTML لتصبح محترفًا في بناء المواقع.</p>
+      <span class="price">250 EGP</span>
+      <button class="pay-btn" onclick="openPayment('HTML Pro', 250)">اشترى الآن</button>
+    </div>
+
+    <div class="course-card">
+      <img src="img/css-master.png" alt="CSS Master">
+      <h3>CSS Master</h3>
+      <p>اصنع واجهات جذابة واحترافية باستخدام CSS وتقنيات التصميم الحديثة.</p>
+      <span class="price">300 EGP</span>
+      <button class="pay-btn" onclick="openPayment('CSS Master', 300)">اشترى الآن</button>
+    </div>
+
+    <div class="course-card">
+      <img src="img/js-essentials.png" alt="JavaScript Essentials">
+      <h3>JavaScript Essentials</h3>
+      <p>ابدأ رحلتك في عالم البرمجة التفاعلية باستخدام JavaScript.</p>
+      <span class="price">350 EGP</span>
+      <button class="pay-btn" onclick="openPayment('JavaScript Essentials', 350)">اشترى الآن</button>
+    </div>
+
+    <div class="course-card">
+      <img src="img/react-advanced.png" alt="React Advanced">
+      <h3>React Advanced</h3>
+      <p>تعلم إنشاء تطبيقات ويب متقدمة باستخدام React.</p>
+      <span class="price">450 EGP</span>
+      <button class="pay-btn" onclick="openPayment('React Advanced', 450)">اشترى الآن</button>
+    </div>
+
+    <div class="course-card">
+      <img src="img/python-pro.png" alt="Python Pro">
+      <h3>Python Pro</h3>
+      <p>ابدأ من الصفر وتعلم برمجة التطبيقات باستخدام Python.</p>
+      <span class="price">400 EGP</span>
+      <button class="pay-btn" onclick="openPayment('Python Pro', 400)">اشترى الآن</button>
+    </div>
+
+    <div class="course-card">
+      <img src="img/fullstack.png" alt="Full Stack">
+      <h3>Full Stack Developer</h3>
+      <p>تعلم تطوير الواجهات والخوادم لتصبح مطورًا متكاملًا.</p>
+      <span class="price">650 EGP</span>
+      <button class="pay-btn" onclick="openPayment('Full Stack Developer', 650)">اشترى الآن</button>
+    </div>
+  </section>
+
+  <!-- بوابة الدفع -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <h2>Academy Pay</h2>
+      <p id="courseName"></p>
+      <p id="coursePrice"></p>
+      <label>رقم البطاقة:</label>
+      <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+      <label>تاريخ الانتهاء:</label>
+      <input type="text" placeholder="MM/YY" maxlength="5">
+      <label>CVV:</label>
+      <input type="text" placeholder="123" maxlength="3">
+      <button onclick="confirmPayment()">تأكيد الدفع</button>
+      <button class="close-btn" onclick="closePayment()">إلغاء</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Easy Academy. جميع الحقوق محفوظة.</p>
+  </footer>
+</body>
+</html>
